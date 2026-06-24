@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import { AboutHeroSection } from "@/sections/about/hero";
 import { MissionVisionSection } from "@/sections/about/mission-vision";
 import { AboutStatsSection } from "@/sections/about/stats";

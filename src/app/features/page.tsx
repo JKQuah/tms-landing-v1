@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import { FeaturesHeroSection } from "@/sections/features/hero";
 import { FeatureArticlesSection } from "@/sections/features/articles";
 import { AddonsSection } from "@/sections/features/addons";

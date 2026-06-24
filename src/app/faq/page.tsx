@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import { FAQHeroSection } from "@/sections/faq/hero";
 import { FAQCategoriesSection } from "@/sections/faq/categories";
 import { FAQCTASection } from "@/sections/faq/cta";
