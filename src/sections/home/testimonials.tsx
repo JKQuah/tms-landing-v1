@@ -85,12 +85,12 @@ export function TestimonialsSection() {
               <span className="font-semibold text-white">4.9 / 5</span> average
             </span>
           </div>
-          <span className="text-slate-600">·</span>
+          <span className="hidden sm:inline text-slate-600">·</span>
           <span>
             From <span className="font-semibold text-white">200+</span> verified
             reviews
           </span>
-          <span className="text-slate-600">·</span>
+          <span className="hidden sm:inline text-slate-600">·</span>
           <span>
             Across <span className="font-semibold text-white">12</span> business
             categories

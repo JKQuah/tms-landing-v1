@@ -26,7 +26,7 @@ const carouselCards: CarouselCard[] = [
             "Custom fields for any data your centre needs to track",
             "Automatic trial-to-enrolment conversion reminders",
             "Parent / guardian portal with real-time progress updates",
-            "Waitlist management with auto-notify on vacancy",
+            "Waitlist management with automatic email on vacancy",
           ].map((item) => (
             <li
               key={item}
@@ -61,7 +61,7 @@ const carouselCards: CarouselCard[] = [
             "Drag-and-drop weekly planner with real-time conflict detection",
             "Recurring class templates — set once, run all term",
             "Teacher availability and leave management built in",
-            "Automated reminders sent to students 24 hours before class",
+            "Automated email reminders sent to students 24 hours before class",
             "Substitute teacher assignment with one click",
           ].map((item) => (
             <li
@@ -125,7 +125,7 @@ const carouselCards: CarouselCard[] = [
       <div className="space-y-5">
         <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
           Stop chasing payments manually. Zonnetix generates invoices on the
-          first of every month, sends payment reminders automatically, and
+          first of every month, emails payment reminders automatically, and
           reconciles your bank feed so your accounts are always up to date.
         </p>
         <ul className="space-y-3">
@@ -161,13 +161,13 @@ const carouselCards: CarouselCard[] = [
       <div className="space-y-5">
         <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
           Teachers mark attendance on any device in under a minute. Parents get
-          an instant notification when their child is checked in. Owners see
+          an email alert when their child is checked in. Owners see
           real-time occupancy across every class and branch.
         </p>
         <ul className="space-y-3">
           {[
             "QR-code or manual attendance — works offline too",
-            "Instant push notification to parent on check-in",
+            "Email alert to parent on check-in",
             "Automatic flagging of students below 80% attendance",
             "Monthly attendance reports exportable to PDF or Excel",
             "Make-up class tracking linked to the original session",
@@ -203,9 +203,9 @@ const carouselCards: CarouselCard[] = [
         <ul className="space-y-3">
           {[
             "Broadcast messages filtered by class, branch or student tag",
-            "Automated payment overdue reminders on a custom schedule",
+            "Automated payment overdue emails on a custom schedule",
             "Two-way messaging so parents can reply to staff directly",
-            "WhatsApp, email and in-app notification in one send",
+            "Email notifications to parents and students in one send",
             "Message read-receipts and delivery tracking",
           ].map((item) => (
             <li

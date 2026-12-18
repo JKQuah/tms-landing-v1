@@ -67,7 +67,7 @@ export function CTASection() {
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
         <div className="gsap-cta-content">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">Ready to get started?</p>
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-normal sm:tracking-tight text-white">
             Start managing with clarity and confidence.
           </h2>
           <p className="mt-5 text-lg text-slate-400 max-w-xl mx-auto">
@@ -75,12 +75,12 @@ export function CTASection() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/pricing">
-              <Button className="h-12 px-10 text-[15px] font-semibold rounded-full bg-secondary text-secondary-foreground hover:opacity-90">
+              <Button className="h-12 px-6 sm:px-10 text-[15px] font-semibold rounded-full bg-secondary text-secondary-foreground hover:opacity-90">
                 Get Started Free
               </Button>
             </Link>
             <Link href="/features">
-              <Button variant="secondary" className="h-12 px-8 text-[15px] rounded-full border-white/20 bg-white/8 text-white hover:bg-white/15">
+              <Button variant="secondary" className="h-12 px-6 sm:px-8 text-[15px] rounded-full border-white/20 bg-white/8 text-white hover:bg-white/15">
                 See Features <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>

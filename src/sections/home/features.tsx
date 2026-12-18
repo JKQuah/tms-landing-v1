@@ -1,9 +1,5 @@
-"use client";
-
-import { useEffect } from "react";
 import Link from "next/link";
 import { Users, GraduationCap, LayoutGrid, DollarSign, CalendarDays, TrendingUp, ArrowRight } from "lucide-react";
-import { animate, inView, stagger } from "motion";
 
 import { Button } from "@/components/ui/button";
 
@@ -17,55 +13,39 @@ const features = [
 ];
 
 export function FeaturesSection() {
-  useEffect(() => {
-    return inView(
-      ".gsap-features-grid",
-      () => {
-        animate(
-          document.querySelectorAll(".gsap-feature-card"),
-          { y: [48, 0], opacity: [0, 1] },
-          { duration: 0.65, delay: stagger(0.08), ease: [0.33, 1, 0.68, 1] },
-        );
-      },
-      { margin: "0px 0px -18% 0px" },
-    );
-  }, []);
-
   return (
-    <section className="section-padding bg-slate-50/60 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/80">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Core Capabilities</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white">
-            Every tool your training business needs, unified.
+    <section className="section-padding bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:px-8">
+        <div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-slate-950 dark:text-white">
+            And the everyday work, in the same place
           </h2>
           <p className="mt-4 text-base text-slate-500 dark:text-slate-400">
-            Purpose-built features that work for any business model — from solo instructors to multi-branch academies.
+            From solo instructors to multi-branch academies.
           </p>
-        </div>
-
-        <div className="gsap-features-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <div key={feature.title} className="gsap-feature-card feature-card-shine group rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900 p-6 shadow-card hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/8 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-display text-[15px] font-semibold text-slate-900 dark:text-slate-100 mb-2">{feature.title}</h3>
-                <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">{feature.description}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link href="/features">
+          <Link href="/features" className="mt-7 inline-block">
             <Button variant="secondary" className="h-11 px-6">
               See all features <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
         </div>
+
+        <ul className="grid gap-x-10 sm:grid-cols-2">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <li key={feature.title} className="flex gap-4 border-t border-slate-200 py-6 dark:border-slate-800">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                  <Icon className="h-5 w-5" strokeWidth={2.5} />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">{feature.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{feature.description}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

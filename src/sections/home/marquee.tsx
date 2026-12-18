@@ -21,29 +21,47 @@ const marqueeItems = [
 ];
 
 const animatedKeys = new Set(Object.keys(AppImages.animated));
-
 const visibleItems = marqueeItems.filter((item) => animatedKeys.has(item.icon));
 
 export function MarqueeSection() {
-  return (
-    <div className="relative overflow-hidden border-y border-slate-200 dark:border-slate-800 py-4">
-      {/* <div className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10 bg-linear-to-r from-slate-50/60 dark:from-slate-900/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10 bg-linear-to-l from-slate-50/60 dark:from-slate-900/40 to-transparent" /> */}
+  // Four copies so the strip is always wider than any screen;
+  // the keyframe shifts by exactly -25% = one copy's width → seamless.
+  const track = [
+    ...visibleItems,
+    ...visibleItems,
+    ...visibleItems,
+    ...visibleItems,
+  ];
 
-      <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mt-4 mb-8">
+  return (
+    <div className="relative overflow-hidden border-y border-slate-200 dark:border-slate-800 py-6">
+      {/* Fade edges */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-white dark:from-slate-950 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-white dark:from-slate-950 to-transparent" />
+
+      <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-8">
         Target audiences that we serve
       </p>
-      <div className="flex will-change-transform animate-marquee">
-        {[...visibleItems, ...visibleItems].map((item, i) => (
+
+      {/*
+        inline-flex is critical: makes the element exactly as wide as its
+        content so -25% of total width = exactly one copy's width.
+        Using flex would clamp to the viewport, breaking the seam.
+      */}
+      <div
+        className="inline-flex will-change-transform"
+        style={{ animation: "marquee-quad 50s linear infinite" }}
+      >
+        {track.map((item, i) => (
           <div
             key={i}
-            className="inline-flex items-center gap-2 mx-4 md:mx-6 flex-col shrink-0"
+            className="inline-flex flex-col items-center gap-3 mx-5 md:mx-7 shrink-0"
           >
             <AppImage
               animated={item.icon as AnimatedVariant}
-              width={40}
-              height={40}
-              className={`h-10 w-10 marquee-icon-${item.anim}`}
+              width={64}
+              height={64}
+              className={`h-16 w-16 marquee-icon-${item.anim}`}
               style={{ animationDelay: `${(i % visibleItems.length) * 0.22}s` }}
               aria-hidden
             />

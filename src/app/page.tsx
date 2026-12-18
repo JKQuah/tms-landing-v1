@@ -2,6 +2,9 @@ export const runtime = 'edge';
 
 import { HeroSection } from "@/sections/home/hero";
 import { MarqueeSection } from "@/sections/home/marquee";
+import { PillarsSection } from "@/sections/home/pillars";
+import { ClosingSection } from "@/sections/home/closing";
+import { UpdatesSection } from "@/sections/home/updates";
 import { StatsSection } from "@/sections/home/stats";
 import { HowItWorksSection } from "@/sections/home/how-it-works";
 import { ShowcaseSection } from "@/sections/home/showcase";
@@ -18,9 +21,10 @@ export default function HomePage() {
     <div>
       <HeroSection />
       <MarqueeSection />
+      <PillarsSection />
       {/* <StatsSection /> */}
       <HowItWorksSection />
-      <ShowcaseSection />
+      {/* <ShowcaseSection /> */}
       {/* <PlatformInActionSection /> */}
       <FeaturesSection />
       {/* <UseCasesSection /> */}
@@ -28,6 +32,8 @@ export default function HomePage() {
       <TestimonialsSection />
       <PhotoTrustSection />
       {/* <CTASection /> */}
+      <UpdatesSection />
+      <ClosingSection />
     </div>
   );
 }
