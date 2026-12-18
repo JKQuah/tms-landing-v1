@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { Button } from "../ui/button";
+import { PromoBanner } from "./promo-banner";
 
 const navLinks = [
   { label: "About", href: "/about" },
@@ -70,6 +71,7 @@ export function Navbar() {
             : ""
         }`}
       >
+        <PromoBanner />
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center">
@@ -121,11 +123,6 @@ export function Navbar() {
                 <Sun className="h-4 w-4" />
               )}
             </button> */}
-            <Link href="" className="hidden md:block">
-              <Button variant="secondary" className="text-sm px-4 py-2 h-9">
-                Try Yourself
-              </Button>
-            </Link>
             <Link href="/contact" className="hidden md:block">
               <Button variant="cta" className="text-sm px-4 py-2 h-9">
                 Ask for Demo
@@ -236,7 +233,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           className={`pointer-events-auto border-t border-slate-200/60 dark:border-slate-800/60 navbar-blur md:hidden px-4 py-4 ${
-            floating ? "mt-15" : "mt-16"
+            floating ? "mt-15" : "mt-[calc(4rem+var(--promo-height))]"
           }`}
         >
           <nav className="flex flex-col gap-1 mb-4">
@@ -244,7 +241,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+                className={`px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                   isActive(link.href)
                     ? "text-primary bg-primary/8"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -265,11 +262,11 @@ export function Navbar() {
                 <Sun className="h-4 w-4" />
               )}
             </button>
-            <Button variant="secondary" className="flex-1 text-sm h-9">
+            <Button variant="secondary" className="flex-1 text-sm h-11">
               Login
             </Button>
             <Link href="/pricing" className="flex-1">
-              <Button className="w-full text-sm h-9">Get Started</Button>
+              <Button className="w-full text-sm h-11">Get Started</Button>
             </Link>
           </div>
         </div>

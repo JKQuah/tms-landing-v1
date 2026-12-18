@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /* ── Content sources ────────────────────────────────────── */
-@source "./**/*.{ts,tsx}";
-@source "../components/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
 
 /* ── Class-based dark mode ──────────────────────────────── */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -67,12 +66,14 @@
 }
 
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 4-copy marquee: shift by exactly one copy = -25% of total strip width */
+@keyframes marquee-quad {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-25%); }
 }
 
 /* ── Semantic color tokens ──────────────────────────────── */
@@ -116,6 +117,9 @@
   --success-bg: oklch(0.96 0.03 145);
 
   --spacing: 0.25rem;
+
+  /* Height of the promo banner */
+  --promo-height: 2.75rem;
 }
 
 .dark {
@@ -262,6 +266,90 @@
 .section-dark {
   background: var(--primary);
   color: oklch(0.94 0.008 250);
+}
+
+/* Promo banner — dot grid, tinted from the text colour */
+.promo-texture {
+  background-image: radial-gradient(
+    color-mix(in oklch, currentColor 12%, transparent) 1.25px,
+    transparent 1.75px
+  );
+  background-size: 18px 18px;
+}
+
+/* Dot grid that fades out towards the edges, so only part of the area is dotted */
+.dots-partial {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-primary) 20%, transparent) 1.4px,
+    transparent 1.9px
+  );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, black 20%, transparent 75%);
+}
+
+/* Closing call-to-action section — deep navy gradient with a glossy top sheen.
+   Fixed navy values so it stays dark in dark mode too. */
+.cta-gloss {
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgb(96 140 214 / 0.45), transparent 60%),
+    radial-gradient(60% 60% at 100% 100%, rgb(56 110 190 / 0.35), transparent 60%),
+    linear-gradient(135deg, #1f4677 0%, #153056 50%, #0c1d36 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.cta-gloss::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent);
+  pointer-events: none;
+}
+
+/* Progress bar for the rotating points on the homepage */
+@keyframes point-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Parent app payment demo: click ripple and success tick */
+@keyframes tap-ripple {
+  from { transform: scale(0); opacity: 1; }
+  to   { transform: scale(6); opacity: 0; }
+}
+.tap-ripple { animation: tap-ripple 450ms ease-out forwards; }
+
+@keyframes pay-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pay-pop { animation: pay-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* "Recently added" noticeboard: cork texture inside a wooden frame */
+.cork-board {
+  background-color: #c9a27a;
+  background-image:
+    radial-gradient(rgb(120 80 45 / 0.35) 1px, transparent 1.5px),
+    radial-gradient(rgb(255 240 220 / 0.25) 1px, transparent 1.5px),
+    radial-gradient(rgb(90 60 30 / 0.25) 0.8px, transparent 1.2px);
+  background-size: 9px 9px, 13px 13px, 7px 7px;
+  background-position: 0 0, 4px 6px, 2px 3px;
+  border: 12px solid #8a5a33;
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.3),
+    0 12px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+/* Red push pin with a highlight, sitting on the top edge of a note */
+.push-pin {
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fca5a5 0 15%, #dc2626 45%, #991b1b 100%);
+  box-shadow: 1px 3px 4px rgb(0 0 0 / 0.35);
 }
 
 /* Navbar blur */

@@ -24,8 +24,8 @@ const links = {
 export function Footer() {
   return (
     <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center w-fit">
@@ -46,7 +46,7 @@ export function Footer() {
                 className="h-8 w-auto hidden dark:block"
               />
             </Link>
-            <p className="mt-4 text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-xs">
+            <p className="mt-4 text-sm leading-6 text-slate-500 dark:text-slate-400 lg:max-w-xs">
               Cloud training management for coaching and education businesses.
               Manage every learner, session and payment from one intelligent
               platform.

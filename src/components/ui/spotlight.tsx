@@ -27,8 +27,11 @@ export function Spotlight({ className }: { className?: string }) {
         {
           "--sx": "50%",
           "--sy": "35%",
-          background:
-            "radial-gradient(700px circle at var(--sx) var(--sy), oklch(0.86 0.12 95 / 0.11) 0%, oklch(0.78 0.16 68 / 0.05) 45%, transparent 70%)",
+          // Two-layer torch: tight bright white-yellow core + wide amber halo
+          background: [
+            "radial-gradient(160px circle at var(--sx) var(--sy), oklch(0.98 0.14 88 / 0.55) 0%, oklch(0.92 0.20 80 / 0.20) 55%, transparent 100%)",
+            "radial-gradient(480px circle at var(--sx) var(--sy), oklch(0.85 0.22 72 / 0.22) 0%, oklch(0.72 0.18 58 / 0.10) 45%, transparent 70%)",
+          ].join(", "),
         } as React.CSSProperties
       }
     />

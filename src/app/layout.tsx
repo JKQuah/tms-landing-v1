@@ -48,6 +48,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${outfit.variable} ${dmSans.variable}`}>
         <Navbar />
+        {/* Makes room for the promo banner in the fixed header */}
+        <div aria-hidden className="h-(--promo-height)" />
         {children}
         <Footer />
       </body>
