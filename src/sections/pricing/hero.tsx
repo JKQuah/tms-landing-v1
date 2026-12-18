@@ -32,17 +32,17 @@ export function PricingHeroSection({ period, setPeriod }: Props) {
         <div className="gsap-period-toggle mt-8 inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 p-1 text-sm">
           <button
             onClick={() => setPeriod("monthly")}
-            className={`rounded-full px-5 py-2 font-medium transition-all duration-200 ${period === "monthly" ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"}`}
+            className={`rounded-full px-5 py-2.5 font-medium transition-all duration-200 ${period === "monthly" ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"}`}
           >
             Monthly
           </button>
           <button
             onClick={() => setPeriod("yearly")}
-            className={`rounded-full px-5 py-2 font-medium transition-all duration-200 flex items-center gap-2 ${period === "yearly" ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"}`}
+            className={`rounded-full px-5 py-2.5 font-medium transition-all duration-200 flex items-center gap-2 ${period === "yearly" ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"}`}
           >
             Yearly
-            <span className="text-[10px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-1.5 py-0.5 rounded-full">
-              Save 17%
+            <span className="text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-1.5 py-0.5 rounded-full">
+              Save up to 16%
             </span>
           </button>
         </div>
