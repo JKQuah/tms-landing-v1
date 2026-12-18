@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import { animate, inView } from "motion";
 
+// Matches the Our Story timeline. Years are shown as they are, not counted up from 0.
 const stats = [
-  { end: 10, suffix: "+", label: "Centres onboarded" },
-  { end: 500, suffix: "+", label: "Students managed" },
-  { end: 3, suffix: "", label: "States in Malaysia" },
-  { end: 2024, suffix: "", label: "Founded" },
+  { end: 2023, suffix: "", label: "First version built", count: false },
+  { end: 2, suffix: " years", label: "Used daily at Singapore Math Wizard", count: true },
+  { end: 500, suffix: "+", label: "Students managed", count: true },
+  { end: 2027, suffix: "", label: "Public launch", count: false },
 ];
 
 function StatCounter({
@@ -15,17 +16,21 @@ function StatCounter({
   suffix,
   label,
   delay,
+  count,
 }: {
   end: number;
   suffix: string;
   label: string;
   delay: number;
+  count: boolean;
 }) {
   const numRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = numRef.current;
-    if (!el) return;
+    if (!el || !count) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.textContent = 0 + suffix;
 
     return inView(
       el,
@@ -41,12 +46,12 @@ function StatCounter({
       },
       { margin: "0px 0px -10% 0px" },
     );
-  }, [end, suffix, delay]);
+  }, [end, suffix, delay, count]);
 
   return (
     <div className="text-center">
       <p className="font-display text-4xl sm:text-5xl font-bold text-primary tabular-nums">
-        <span ref={numRef}>0{suffix}</span>
+        <span ref={numRef}>{end}{suffix}</span>
       </p>
       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{label}</p>
     </div>
