@@ -58,7 +58,7 @@ const contactDetails = [
   {
     icon: Phone,
     label: "Call us",
-    value: "+60 3-2722 8800",
+    value: "+60 19-969 2350",
     sub: "Mon – Fri, 9 am – 6 pm MYT",
   },
   {
@@ -76,9 +76,9 @@ const contactDetails = [
 ];
 
 const benefits = [
-  "Free migration from your existing system",
+  "Free setup or data migration (worth RM 199) for our first 30 new customers",
   "Dedicated onboarding specialist",
-  "No setup fees or long-term contracts",
+  "No long-term contracts",
   "Live demo tailored to your business",
   "14-day money-back guarantee",
 ];
@@ -452,7 +452,7 @@ export function ContactMainSection() {
                     )}
                   </div>
 
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
                     By submitting this form you agree to our{" "}
                     <Link
                       href="#"
@@ -551,7 +551,7 @@ export function ContactMainSection() {
               {[
                 { icon: Users, value: "10+", label: "Businesses" },
                 { icon: MessageSquare, value: "< 72h", label: "Response" },
-                { icon: Building2, value: "Free", label: "Migration" },
+                { icon: Building2, value: "Free", label: "Setup, first 30" },
               ].map(({ icon: Icon, value, label }) => (
                 <div
                   key={label}
