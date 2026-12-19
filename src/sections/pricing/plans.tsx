@@ -31,7 +31,7 @@ const plans = [
     key: "pro",
     name: "Pro",
     tagline:
-      "Everything a growing tuition centre needs: unlimited students, automatic billing, online payments and a parent portal.",
+      "Everything a growing tuition centre needs: up to 300 students, automatic billing, online payments and a parent portal.",
     monthlyAmount: 298,
     yearlyMonthlyAmount: 249,
     yearlyTotal: 2988,
@@ -40,12 +40,13 @@ const plans = [
     comingSoon: false,
     cta: "Start Pro",
     perks: [
-      "Unlimited students, teachers, classes and branches",
-      "Automatic monthly billing with due dates you set",
+      "Up to 300 students",
+      "Unlimited teachers, classes and branches",
+      "Automatic monthly billing",
       "Online payments (FPX via Billplz) and bank transfer with receipt upload",
       "PDF invoices and emailed receipts",
       "Overdue tracking and refunds",
-      "Parent portal: bills, payments, attendance, feedback, achievements",
+      "Parent portal with payment and attendance",
       "Attendance tracking, reports and analytics",
       "Two-way feedback and in-app notifications",
     ],
@@ -61,15 +62,17 @@ const plans = [
     yearlyNote: "Save RM 848" as string | null,
     highlight: false,
     comingSoon: true,
-    cta: "Arriving Soon",
+    cta: "Coming Soon",
     perks: [
       "Everything in Pro",
+      "Unlimited students",
       "Priority support",
       "Customisable branding",
-      "Theme editor",
       "Leave management",
-      "Data export (PDF / Excel)",
+      "Data export",
       "Calendar view",
+      "Advanced analytics and reports email",
+      "Early access to beta features",
       "AI-powered chatbot (coming soon)",
     ],
   },
@@ -243,7 +246,7 @@ export function PlansSection({ period }: Props) {
           return (
             <div
               key={plan.key}
-              className={`gsap-plan-card relative rounded-2xl p-6 sm:p-8 transition-all duration-300 ${
+              className={`gsap-plan-card relative flex flex-col rounded-2xl p-6 sm:p-8 transition-all duration-300 ${
                 plan.highlight
                   ? "bg-primary text-primary-foreground shadow-lg ring-2 ring-primary/40"
                   : "border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900 shadow-card"
@@ -252,7 +255,7 @@ export function PlansSection({ period }: Props) {
               {plan.comingSoon && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                   <div className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-                    Arriving Soon
+                    Coming Soon
                   </div>
                 </div>
               )}
@@ -320,19 +323,22 @@ export function PlansSection({ period }: Props) {
                 ))}
               </ul>
 
-              {plan.highlight ? (
-                <button className="inline-flex w-full items-center justify-center h-11 rounded-full bg-white text-primary text-sm font-semibold transition-all duration-200 hover:bg-white/90">
-                  {plan.cta}
-                </button>
-              ) : (
-                <Button
-                  variant={plan.key === "free" ? "primary" : "secondary"}
-                  className="w-full h-11 font-semibold"
-                  disabled={plan.comingSoon}
-                >
-                  {plan.cta}
-                </Button>
-              )}
+              {/* Pushed to the bottom so every plan's button lines up */}
+              <div className="mt-auto">
+                {plan.highlight ? (
+                  <button className="inline-flex w-full items-center justify-center h-11 rounded-full bg-white text-primary text-sm font-semibold transition-all duration-200 hover:bg-white/90">
+                    {plan.cta}
+                  </button>
+                ) : (
+                  <Button
+                    variant={plan.key === "free" ? "primary" : "secondary"}
+                    className="w-full h-11 font-semibold"
+                    disabled={plan.comingSoon}
+                  >
+                    {plan.cta}
+                  </Button>
+                )}
+              </div>
             </div>
           );
         })}

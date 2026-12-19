@@ -6,7 +6,7 @@ import { animate, inView, stagger } from "motion";
 
 // Kept in step with the plans inside the app (Settings → Package).
 const pricingFeatures = [
-  { name: "Students", free: "Up to 15", pro: "Unlimited", max: "Unlimited" },
+  { name: "Students", free: "Up to 15", pro: "Up to 300", max: "Unlimited" },
   { name: "Teacher accounts", free: "Up to 2", pro: "Unlimited", max: "Unlimited" },
   { name: "Classes", free: "Up to 2", pro: "Unlimited", max: "Unlimited" },
   { name: "Branches", free: "1", pro: "Unlimited", max: "Unlimited" },
@@ -18,6 +18,7 @@ const pricingFeatures = [
   { name: "Finance & Billing", free: false, pro: true, max: true },
   { name: "Email Notifications", free: false, pro: true, max: true },
   { name: "Priority Support", free: false, pro: false, max: true },
+  { name: "Early Access to Beta Features", free: false, pro: false, max: true },
   { name: "Customisable Branding", free: false, pro: false, max: true },
   { name: "Theme Editor", free: false, pro: false, max: true },
   { name: "Leave Management", free: false, pro: false, max: true },
