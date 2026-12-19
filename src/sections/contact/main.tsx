@@ -76,7 +76,7 @@ const contactDetails = [
 ];
 
 const benefits = [
-  "Free setup or data migration (worth RM 199) for our first 30 new customers",
+  "Free setup and data migration (worth RM 199) for our first 30 new customers",
   "Dedicated onboarding specialist",
   "No long-term contracts",
   "Live demo tailored to your business",
