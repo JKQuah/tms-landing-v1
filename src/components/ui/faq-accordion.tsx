@@ -6,8 +6,8 @@ import { Plus } from "lucide-react";
 export type FaqEntry = { question: string; answer: string };
 
 /**
- * One ruled panel of questions. An open question gets a gold margin bar (like a
- * highlighter in an exercise book), a tinted row and a plus that turns into a close mark.
+ * One ruled panel of questions. An open question gets a tinted row and a plus that
+ * turns into a close mark.
  * Height animates with grid rows, so it runs in CSS and needs no measuring.
  */
 export function FaqAccordion({ items, className = "" }: { items: FaqEntry[]; className?: string }) {
@@ -36,11 +36,6 @@ export function FaqAccordion({ items, className = "" }: { items: FaqEntry[]; cla
             key={item.question}
             className={`relative transition-colors duration-300 ${isOpen ? "bg-slate-50 dark:bg-slate-800/40" : ""}`}
           >
-            <span
-              aria-hidden
-              className={`absolute inset-y-0 left-0 w-1 origin-top bg-secondary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isOpen ? "scale-y-100" : "scale-y-0"}`}
-            />
-
             <h3>
               <button
                 type="button"
